@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Star Catcher — catch falling stars!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #0b0620; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { display: block; touch-action: none; cursor: pointer; }
+  #credit {
+    position: fixed; left: 0; right: 0; bottom: 10px;
+    text-align: center; color: rgba(255, 255, 255, 0.55);
+    font-size: 13px; letter-spacing: 0.04em; pointer-events: none;
+  }
+  #credit b { color: rgba(255, 255, 255, 0.85); }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="credit">Built by an AI agent from one prompt · <b>Star Catcher</b> · make.fun</div>
+<script src="game.js"></script>
+</body>
+</html>
