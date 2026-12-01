@@ -83,7 +83,8 @@ const MIME: Record<string, string> = {
 function serve(port: number): void {
   const root = resolve(BOT_DIR);
   const server = createServer((req, res) => {
-    const path = req.url === '/' || !req.url ? '/index.html' : req.url.split('?')[0];
+    let path = (req.url ?? '/').split('?')[0];
+    if (path === '/' || path === '') path = '/index.html';
     const file = join(root, decodeURIComponent(path));
     if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) {
       res.writeHead(404, { 'content-type': 'text/plain' });
